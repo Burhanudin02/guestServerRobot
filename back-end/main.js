@@ -43,7 +43,7 @@ function createWindow() {
     }
   });
 
-  mainWindow.loadFile('index.html');
+  mainWindow.loadFile('../front-end/index.html');
 
   // Reset idle timer on mouse move or key press
   mainWindow.webContents.on('did-finish-load', () => {
@@ -153,7 +153,7 @@ function onPatrolActivated() {
 
   let random_locations;
   try {
-    const file = fs.readFileSync('coordinat2.yaml', 'utf8');
+    const file = fs.readFileSync(path.join(__dirname, '..', 'config', 'coordinat2.yaml'), 'utf8');
     random_locations = yaml.load(file);
   } catch (e) {
     console.error('Failed to load YAML:', e.message);
@@ -174,7 +174,7 @@ function onPatrolActivated() {
   navigateToRoom(randomRoom);
 
   const ttsMessage = `Next destination will be ${randomRoom}`;
-  const proc = spawn('python3', ['scripts/process_audio.py', '--speak_response', ttsMessage]);
+  const proc = spawn('python3', [path.join(__dirname, '..', 'scripts', 'process_audio.py'), '--speak_response', ttsMessage]);
 
   proc.stdout.on('data', data => {
     console.log(`[TTS Output] ${data.toString().trim()}`);
@@ -223,6 +223,36 @@ function spawnChildWithCounter(command, args = [], options = {}) {
   return child;
 }
 
+// Function to start wakeword detection
+function startWakewordDetection() {
+  const wakewordScript = path.join(__dirname, '..', 'scripts', 'wakeword_listener.py');
+  wakewordProcess = spawn('python3', [wakewordScript]);
+  
+  wakewordProcess.stdout.on('data', (data) => {
+    const message = data.toString().trim();
+    console.log(`[Wakeword] ${message}`);
+    
+    if (message === 'wakeword_detected') {
+      console.log('[Wakeword] Detected! Triggering voice activation...');
+      // Send to renderer process to start recording
+      if (mainWindow && !mainWindow.isDestroyed()) {
+        mainWindow.webContents.send('wakeword-detected');
+      }
+    }
+  });
+  
+  wakewordProcess.stderr.on('data', (data) => {
+    console.error(`[Wakeword Error] ${data.toString().trim()}`);
+  });
+  
+  wakewordProcess.on('close', (code) => {
+    console.log(`[Wakeword] Process exited with code ${code}`);
+    wakewordProcess = null;
+  });
+  
+  console.log('[Wakeword] Detection started');
+}
+
 const server = net.createServer((socket) => {
   console.log("Raspberry Pi connected");
 
@@ -260,7 +290,7 @@ server.listen(PORT, () => {
 
 
 function loadRooms() {
-  const yamlPath = path.join(__dirname, 'rooms.yaml');
+  const yamlPath = path.join(__dirname, '..', 'config', 'rooms.yaml');
   const fileContents = fs.readFileSync(yamlPath, 'utf8');
   const data = yaml.load(fileContents);
   return data.rooms;
@@ -270,7 +300,7 @@ function loadRooms() {
 function resetIdleTimer() {
   clearTimeout(idleTimeout);
   idleTimeout = setTimeout(() => {
-    mainWindow.loadFile('idle.html');
+    mainWindow.loadFile('../front-end/idle.html');
   }, 100000); // 10 seconds
 }
 
@@ -534,7 +564,7 @@ function navigateToRoomAsync(roomName) {
   return new Promise((resolve, reject) => {
     let locations;
     try {
-      const file = fs.readFileSync('coordinat.yaml', 'utf8');
+      const file = fs.readFileSync(path.join(__dirname, '..', 'config', 'coordinat.yaml'), 'utf8');
       locations = yaml.load(file);
     } catch (e) {
       return reject(e);
@@ -575,7 +605,7 @@ function navigateToRoomAsync(roomName) {
 function navigateToRoom(roomName) {
   let locations;
   try {
-    const file = fs.readFileSync('coordinat.yaml', 'utf8');
+    const file = fs.readFileSync(path.join(__dirname, '..', 'config', 'coordinat.yaml'), 'utf8');
     // const file = fs.readFileSync('coordinat2.yaml', 'utf8');
     locations = yaml.load(file);
   } catch (e) {
@@ -667,7 +697,7 @@ ipcMain.handle('run-script', async (event, roomIndex) => {
   return new Promise((resolve, reject) => {
     let locations;
     try {
-      const file = fs.readFileSync('coordinat2.yaml', 'utf8');
+      const file = fs.readFileSync(path.join(__dirname, '..', 'config', 'coordinat2.yaml'), 'utf8');
       locations = yaml.load(file);
     } catch (e) {
       return reject(`Failed to load YAML: ${e.message}`);
@@ -711,7 +741,7 @@ ipcMain.handle('run-script', async (event, roomIndex) => {
 ipcMain.handle('send-text', async (event, userText) => {
   return new Promise((resolve, reject) => {
     // Spawn python process with userText as argument or via stdin
-    const pythonProcess = spawn('python3', ['scripts/process_text.py', userText]);
+    const pythonProcess = spawn('python3', [path.join(__dirname, '..', 'scripts', 'process_text.py'), userText]);
 
     let dataString = '';
 
@@ -738,7 +768,7 @@ ipcMain.handle('send-text', async (event, userText) => {
 // Handle Python execution
 ipcMain.handle('execute-python', (event, scriptName) => {
   return new Promise((resolve, reject) => {
-    exec(`python3 scripts/${scriptName}.py`, (error, stdout, stderr) => {
+    exec(`python3 ${path.join(__dirname, '..', 'scripts', scriptName)}.py`, (error, stdout, stderr) => {
       if (error) {
         reject(stderr);
       } else {
@@ -750,7 +780,7 @@ ipcMain.handle('execute-python', (event, scriptName) => {
 
 ipcMain.handle('record-wav', () => {
   return new Promise((resolve, reject) => {
-    const rec = spawn('python3', ['scripts/record_audio.py', 'recorded.wav', '5']);
+    const rec = spawn('python3', [path.join(__dirname, '..', 'scripts', 'record_audio.py'), path.join(__dirname, '..', 'media', 'sounds', 'recorded.wav'), '5']);
     rec.stdout.on('data', data => console.log(`[Record] ${data.toString().trim()}`));
     rec.stderr.on('data', err => console.error(`[Record Error] ${err.toString().trim()}`));
     rec.on('close', () => resolve('done'));
@@ -760,7 +790,7 @@ ipcMain.handle('record-wav', () => {
 
 ipcMain.handle('process-wav', () => {
   return new Promise((resolve, reject) => {
-    const proc = spawn('python3', ['scripts/process_audio.py', 'recorded.wav']);
+    const proc = spawn('python3', [path.join(__dirname, '..', 'scripts', 'process_audio.py'), path.join(__dirname, '..', 'media', 'sounds', 'recorded.wav')]);
     let finalOutput = '';
     proc.stdout.on('data', async data => {
       const out = data.toString();

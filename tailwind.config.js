@@ -1,5 +1,8 @@
 module.exports = {
-  content: ["./index.html", "./*.html"],
+  content: [
+    "./front-end/**/*.{html,js}",
+    "./front-end/*.{html,js}"
+  ],
   theme: {
     extend: {
       animation: {

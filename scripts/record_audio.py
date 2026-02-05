@@ -1,6 +1,7 @@
 import sounddevice as sd
 import scipy.io.wavfile as wav
 import sys
+import os
 
 def record_audio(filename, duration, fs=44100):
     print("Recording...")
@@ -10,6 +11,6 @@ def record_audio(filename, duration, fs=44100):
     print("Recording finished.")
 
 if __name__ == '__main__':
-    filename = sys.argv[1] if len(sys.argv) > 1 else 'recorded.wav'
+    filename = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(__file__), '..', 'media', 'sounds', 'recorded.wav')
     duration = float(sys.argv[2]) if len(sys.argv) > 2 else 5
     record_audio(filename, duration)

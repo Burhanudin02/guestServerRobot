@@ -13,7 +13,7 @@ import os
 
 your_api_key = os.environ["OPENAI_API_KEY"]
 
-speech_file_path = Path(__file__).parent / "speech.mp3"
+speech_file_path = Path(__file__).parent.parent / "media" / "sounds" / "speech.mp3"
 # speech_file_path = "/home/yans/display-gsr/recorded.wav"
 
 def transcribe_audio(path):
@@ -202,7 +202,7 @@ if __name__ == '__main__':
     if len(sys.argv) > 1 and sys.argv[1] == '--speak_response':
         message = sys.argv[2] if len(sys.argv) > 2 else "No Message provided."                                                                                                                                                                                                                                                                                                                                                                                                                  
         speak_response(message)
-    path = sys.argv[1] if len(sys.argv) > 1 else 'recorded.wav'
+    path = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(__file__), '..', 'media', 'sounds', 'recorded.wav')
     text = transcribe_audio(path)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   
     print(text)
     # text = "go to front office and find a person"

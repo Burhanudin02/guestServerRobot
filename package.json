@@ -6,7 +6,7 @@
   "license": "ISC",
   "author": "",
   "type": "commonjs",
-  "main": "main.js",
+  "main": "back-end/main.js",
   "scripts": {
     "start": "concurrently \"cross-env NODE_ENV=development tailwindcss -i ./src/input.css -o ./dist/output.css --watch\" \"electron .\"",
     "build": "tailwindcss -i ./src/input.css -o ./dist/output.css --minify",

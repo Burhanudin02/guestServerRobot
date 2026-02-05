@@ -4,7 +4,7 @@ import struct
 
 def main():
     porcupine = pvporcupine.create(
-        access_key="DyS9t2uAlNK/nGNdZ4CJojFPE3JxOP9+7cwdDBpg/OvH5YyEzqhN0Q==", 
+        access_key="<SET UP THE ACCESS KEY YOURSELF!>", 
         keywords=['alexa']
     )
     pa = pyaudio.PyAudio()
