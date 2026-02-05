@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>User Input</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100vh;
+      overflow: hidden;
+      background: radial-gradient(circle at center, #111 0%, #000 100%);
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      color: white;
+      display: flex;
+      flex-direction: column;
+    }
+    
+    .header {
+      display: flex;
+      justify-content: space-between;
+      padding: 2vh;
+    }
+    
+    .menu-btn {
+      background: #1e40af;
+      border: none;
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    
+    .content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 0 10vw;
+      gap: 4vh;
+    }
+    
+    .text-box {
+      width: 100%;
+      max-width: 500px;
+      background: rgba(30, 58, 138, 0.3);
+      backdrop-filter: blur(10px);
+      border-radius: 15px;
+      padding: 4vh;
+      text-align: center;
+    }
+    
+    .input-container {
+      width: 100%;
+      margin-top: 3vh;
+    }
+    
+    .input-field {
+      width: 100%;
+      padding: 2vh;
+      background: rgba(255, 255, 255, 0.1);
+      border: 2px solid rgba(255, 255, 255, 0.2);
+      border-radius: 10px;
+      color: white;
+      font-size: min(1.2rem, 4vw);
+      outline: none;
+      resize: none; /* Prevents awkward resizing of textarea */
+      line-height: 1.5;
+      transition: all 0.3s ease;
+      box-sizing: border-box;
+    }
+    
+    .input-field:focus {
+      border-color: #4f46e5;
+      background: rgba(255, 255, 255, 0.15);
+    }
+    
+    .submit-btn {
+      margin-top: 3vh;
+      padding: 1.5vh 4vh;
+      background: #4f46e5;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      font-size: min(1.2rem, 4vw);
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    
+    .submit-btn:hover {
+      background: #4338ca;
+      transform: translateY(-2px);
+    }
+    
+    h1 {
+      font-size: min(2rem, 6vw);
+      margin-bottom: 2vh;
+    }
+    
+    p {
+      font-size: min(1.2rem, 4vw);
+      line-height: 1.5;
+      opacity: 0.8;
+    }
+  </style>
+  <script src="renderer.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const textBox = document.getElementById('userText');
+      const submitBtn = document.getElementById('submitText');
+
+      submitBtn.addEventListener('click', async () => {
+        const userInput = textBox.value.trim();
+        if (!userInput) return;
+        console.log('User submitted text:', userInput);
+        textBox.value = ''; // clear input
+
+        try {
+          // Send text to main process -> python
+          const response = await window.electronAPI.sendText(userInput);
+          console.log('Response from Python GPT script:', response);
+
+          // Optionally show the response somewhere on UI
+
+        } catch (error) {
+          console.error('Error:', error);
+        }
+      });
+    });
+  </script>
+  
+  <!-- <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      initializeIdleTimer(100000);
+      
+      // Handle form submission
+      const form = document.querySelector('.input-container');
+      const inputField = document.querySelector('.input-field');
+      
+      const textBox = document.getElementById('userText');
+      const submitBtn = document.getElementById('submitText');
+      
+      submitBtn.addEventListener('click', () => {
+        console.log('User submitted text:', textBox.value);
+        textBox.value = ''; // Clear after submission
+      });
+
+      // form.addEventListener('submit', (e) => {
+      //   e.preventDefault();
+      //   if (inputField.value.trim() !== '') {
+      //     alert(`You entered: ${inputField.value}`);
+      //     inputField.value = '';
+      //   }
+      // });
+    });
+  </script> -->
+</head>
+<body>
+  <div class="header">
+    <button class="menu-btn" onclick="window.location.href='index.html'">
+      <img src="assets/icons/menu.svg" alt="Menu" width="20">
+    </button>
+    <div class="title">User Input</div>
+  </div>
+  
+  <div class="content">
+    <div class="text-box">
+      <h1>Enter Your Text</h1>
+      <p>Please type your message in the box below</p>
+      
+      <form class="input-container">
+        <input type="text" id="userText" class="input-field" placeholder="Type something here..." required>
+        <button type="submit" id="submitText" class="submit-btn">Submit</button>
+      </form>
+    </div>
+  </div>
+</body>
+</html>

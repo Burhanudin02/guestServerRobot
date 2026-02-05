@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Main Display</title>
+  <link href="./dist/output.css" rel="stylesheet">
+  <style>
+    /* Fullscreen base styles */
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #000;
+      font-family: 'Segoe UI', system-ui, sans-serif;
+    }
+    
+    /* Main container using viewport units */
+    .main-container {
+      display: flex;
+      height: 100vh;
+      width: 100vw;
+      position: relative;
+      background: radial-gradient(circle at center, #111 0%, #000 100%);
+    }
+    
+    /* Button grid using viewport units for responsive sizing */
+    .button-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.5fr 1fr;
+      grid-template-rows: 1fr;
+      width: 100%;
+      height: 100%;
+      padding: 2vh; /* Reduced padding */
+      box-sizing: border-box;
+      gap: 2vw; /* Reduced gap */
+    }
+    
+    /* Button columns with safe area */
+    .button-column {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 2vh; /* Reduced gap */
+      padding: 1vh; /* Added padding */
+    }
+    
+    /* Button base styles */
+    .action-button {
+      position: relative;
+      border: none;
+      border-radius: 15px; /* Slightly smaller */
+      color: white;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      z-index: 1;
+      width: 80%; /* 20% smaller than before */
+      aspect-ratio: 1;
+      max-width: 200px; /* Safety limit for large screens */
+    }
+    
+    /* Side buttons */
+    .side-button {
+      background: linear-gradient(145deg, #1e3a8a, #1e40af);
+      font-size: min(1.2rem, 3vw); /* Responsive font */
+    }
+    
+    /* Center button */
+    .center-button {
+      background: linear-gradient(145deg, #4338ca, #4f46e5);
+      font-size: min(1.5rem, 3.5vw); /* Responsive font */
+    }
+    
+    /* Button icons */
+    .button-icon {
+      width: 40%;
+      height: 40%;
+      margin-bottom: 0.5rem;
+      filter: drop-shadow(0 0 5px rgba(255,255,255,0.3));
+    }
+    
+    /* Media queries for very small screens */
+    @media (max-height: 600px) {
+      .action-button {
+        width: 70%; /* Even smaller on tiny screens */
+        font-size: 0.9rem !important;
+      }
+      .button-icon {
+        width: 30%;
+        height: 30%;
+      }
+    }
+  </style>
+  <script src="renderer.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      initializeIdleTimer(100000);
+      
+      window.handleButtonClick = async (buttonNumber) => {
+        try {
+          const result = await window.electronAPI.executePython(`button${buttonNumber}`);
+          console.log(result);
+          window.location.href = `number${buttonNumber}.html`;
+        } catch (error) {
+          console.error('Error executing Python script:', error);
+        }
+      };
+    });
+  </script>
+</head>
+<body>
+  <div class="main-container">
+    <div class="button-grid">
+      <!-- Left buttons -->
+      <div class="button-column">
+        <button class="action-button side-button" onclick="handleButtonClick(1)">
+          <img src="assets/icons/icon1.svg" class="button-icon" alt="Option 1">
+          <span class="button-label">Option 1</span>
+        </button>
+        <button class="action-button side-button" onclick="handleButtonClick(2)">
+          <img src="assets/icons/icon2.svg" class="button-icon" alt="Option 2">
+          <span class="button-label">Option 2</span>
+        </button>
+      </div>
+      
+      <!-- Center button -->
+      <div class="button-column center-column">
+        <button class="action-button center-button" onclick="handleButtonClick(3)">
+          <img src="assets/icons/icon3.svg" class="button-icon" alt="Main Option">
+          <span class="button-label">Main Option</span>
+        </button>
+      </div>
+      
+      <!-- Right buttons -->
+      <div class="button-column">
+        <button class="action-button side-button" onclick="handleButtonClick(4)">
+          <img src="assets/icons/icon4.svg" class="button-icon" alt="Option 4">
+          <span class="button-label">Option 4</span>
+        </button>
+        <button class="action-button side-button" onclick="handleButtonClick(5)">
+          <img src="assets/icons/icon5.svg" class="button-icon" alt="Option 5">
+          <span class="button-label">Option 5</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,28 @@
+{
+  "name": "display-gsr",
+  "version": "1.0.0",
+  "description": "",
+  "keywords": [],
+  "license": "ISC",
+  "author": "",
+  "type": "commonjs",
+  "main": "main.js",
+  "scripts": {
+    "start": "concurrently \"cross-env NODE_ENV=development tailwindcss -i ./src/input.css -o ./dist/output.css --watch\" \"electron .\"",
+    "build": "tailwindcss -i ./src/input.css -o ./dist/output.css --minify",
+    "watch": "tailwindcss -i ./src/input.css -o ./dist/output.css --watch",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "dependencies": {
+    "@picovoice/porcupine-node": "^3.0.6",
+    "@picovoice/porcupine-web-en-worker": "^2.1.7",
+    "@picovoice/pvrecorder-node": "^1.2.8",
+    "concurrently": "^9.1.2",
+    "cross-env": "^7.0.3",
+    "electron": "^36.4.0",
+    "js-yaml": "^4.1.0",
+    "loudness": "^0.4.2",
+    "openai": "^6.17.0",
+    "tailwindcss": "^4.1.8"
+  }
+}
