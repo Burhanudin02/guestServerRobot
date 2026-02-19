@@ -49,7 +49,6 @@ guestServerRobot/
 │   ├── index.html               # Main menu with 5 buttons
 │   ├── idle.html                # Idle/welcome screen
 │   ├── number1-5.html           # Button feature pages
-│   ├── renderer.js              # Idle timer & shared UI logic
 │   └── renderer.js              # Idle timer & shared UI logic
 │
 ├── scripts/                     # Python utility scripts
@@ -70,9 +69,8 @@ guestServerRobot/
 │   └── rooms.yaml               # Room metadata & positions
 │
 ├── media/                       # Media assets
-│   ├── pictures/                # Image files (idle.gif)
 │   ├── sounds/                  # Audio files (speech.mp3, recorded.wav)
-│   └── videos/                  # Video files
+│   └── videos/                  # Video files (idle.gif)
 │
 ├── assets/                      # Static assets
 │   ├── icons/                   # SVG icons for UI buttons
@@ -80,9 +78,6 @@ guestServerRobot/
 │
 ├── src/                         # Tailwind CSS source
 │   └── input.css                # Tailwind directives
-│
-├── dist/                        # Build output
-│   └── output.css               # Compiled CSS
 │
 ├── package.json                 # Node.js dependencies & npm scripts
 ├── package-lock.json            # Locked dependency versions
