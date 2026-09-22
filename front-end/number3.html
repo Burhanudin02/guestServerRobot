@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Microphone</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100vh;
+      overflow: hidden;
+      background: radial-gradient(circle at center, #111 0%, #000 100%);
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      color: white;
+      display: flex;
+      flex-direction: column;
+    }
+    
+    .header {
+      display: flex;
+      justify-content: space-between;
+      padding: 2vh;
+    }
+    
+    .menu-btn {
+      background: #1e40af;
+      border: none;
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    
+    .content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 3vh;
+    }
+    
+    .mic-icon {
+      width: min(150px, 30vw);
+      height: min(150px, 30vw);
+      background: rgba(79, 70, 229, 0.2);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+    
+    .mic-icon::after {
+      content: '';
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      border: 5px solid #4f46e5;
+      animation: pulse 2s infinite;
+    }
+    
+    @keyframes pulse {
+      0% { transform: scale(0.95); opacity: 0.7; }
+      50% { transform: scale(1.05); opacity: 1; }
+      100% { transform: scale(0.95); opacity: 0.7; }
+    }
+    
+    .recording-text {
+      font-size: min(2rem, 6vw);
+      font-weight: bold;
+      color: #4f46e5;
+    }
+  </style>
+  <script src="renderer.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      initializeIdleTimer(100000);
+      
+      const micButton = document.getElementById('micButton');
+      const recordingStatus = document.getElementById('recordingStatus');
+      let isRecording = false;
+
+      window.electronAPI.onStartRecording(() => {
+        setTimeout(() => {
+          if (!isRecording && micButton) {
+            micButton.click(); // simulate click
+          }
+        }, 300); // optional DOM safety delay
+      });
+      
+      micButton.addEventListener('click', async () => {
+        if (isRecording) return;
+        isRecording = true;
+
+        try {
+          recordingStatus.textContent = "Now Recording";
+          console.log("Recording started");
+
+          await window.electronAPI.recordWav();
+
+          recordingStatus.textContent = "Now Processing";
+          console.log("Processing TTS and GPT...");
+
+          const result = await window.electronAPI.processWav();
+
+          recordingStatus.textContent = "Done Processing";
+          console.log("[Final GPT Response]", result);
+        } catch (err) {
+          console.error("Error:", err);
+        } finally {
+          setTimeout(() => {
+            recordingStatus.textContent = "Ready to Record";
+            isRecording = false;
+          }, 3000);
+        }
+      });
+      // micButton.addEventListener('click', () => {
+      //   isRecording = !isRecording;
+        
+      //   if (isRecording) {
+      //     recordingStatus.textContent = "Now Recording";
+      //     console.log("Recording started");
+      //   } else {
+      //     recordingStatus.textContent = "Ready to Record";
+      //     console.log("Recording stopped");
+      //   }
+      // });
+      
+      window.electronAPI.onStartRecording(() => {
+      if (!isRecording) {
+        micButton.click();
+        }
+      });
+    });
+  </script>
+</head>
+<body>
+  <div class="header">
+    <button class="menu-btn" onclick="window.location.href='index.html'">
+      <img src="../assets/icons/menu.svg" alt="Menu" width="20">
+    </button>
+    <div class="title">Microphone</div>
+  </div>
+  
+  <div class="content">
+    <div class="mic-icon" id="micButton">
+      <img src="../assets/icons/icon3.svg" alt="Microphone" width="40%">
+    </div>
+    <div class="recording-text" id="recordingStatus">Ready to Record</div>
+  </div>
+</body>
+</html>

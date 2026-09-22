@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Item List</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100vh;
+      overflow: hidden;
+      background: radial-gradient(circle at center, #111 0%, #000 100%);
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      color: white;
+      display: flex;
+      flex-direction: column;
+    }
+    
+    .header {
+      display: flex;
+      justify-content: space-between;
+      padding: 2vh;
+    }
+    
+    .menu-btn {
+      background: #1e40af;
+      border: none;
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    
+    .content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 2vh 5vw;
+    }
+    
+    .list-container {
+      width: 100%;
+      max-width: 600px;
+      background: rgba(30, 58, 138, 0.3);
+      backdrop-filter: blur(10px);
+      border-radius: 15px;
+      padding: 2vh;
+      max-height: 70vh;
+      overflow-y: auto;
+    }
+    
+    .list-item {
+      padding: 2vh;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+      font-size: min(1.2rem, 4vw);
+    }
+    
+    .list-item:last-child {
+      border-bottom: none;
+    }
+  </style>
+  <script src="renderer.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', async () => {
+      const listContainer = document.getElementById('itemList');
+      const rooms = await window.electronAPI.getRooms();
+
+      rooms.forEach((room) => {
+        const item = document.createElement('div');
+        item.className = 'list-item';
+        item.textContent = room.nama_ruangan;
+        item.addEventListener('click', () => {
+          console.log(`Clicked: ${room.nama_ruangan}`);
+          // Optionally execute related Python script
+          window.electronAPI.runScript(room.position);
+          // Execute ros2 pub
+        });
+        listContainer.appendChild(item);
+      });
+    });
+  </script>
+</head>
+<body>
+  <div class="header">
+    <button class="menu-btn" onclick="window.location.href='index.html'">
+      <img src="../assets/icons/menu.svg" alt="Menu" width="20">
+    </button>
+    <div class="title">Item List</div>
+  </div>
+  
+  <div class="content">
+    <div class="list-container" id="itemList">
+      <!-- Items will be added by JavaScript -->
+    </div>
+  </div>
+
+</body>
+</html>

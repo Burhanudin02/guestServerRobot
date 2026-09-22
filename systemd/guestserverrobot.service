@@ -1,0 +1,32 @@
+[Unit]
+Description=Guest Server Robot - Main Desktop Kiosk Application
+After=network.target sound.target graphical.target
+Wants=graphical.target
+
+[Service]
+Type=simple
+User=home-server
+Group=home-server
+WorkingDirectory=/home/home-server/guestServerRobot
+
+# Display & GUI environment
+Environment=DISPLAY=:0
+Environment=XAUTHORITY=/home/home-server/.Xauthority
+Environment=NODE_ENV=production
+Environment=PULSE_SERVER=unix:/run/user/1000/pulse/native
+
+# Load environment secrets (OPENAI_API_KEY, PICOVOICE_ACCESS_KEY, etc.)
+EnvironmentFile=-/home/home-server/guestServerRobot/.env
+
+# Sourcing ROS 2 Humble before launching
+ExecStart=/bin/bash -c "source /opt/ros/humble/setup.bash && exec npx electron ."
+
+# Reliability & Auto-restart
+Restart=always
+RestartSec=5
+KillMode=mixed
+TimeoutStopSec=10
+
+[Install]
+WantedBy=graphical.target
+

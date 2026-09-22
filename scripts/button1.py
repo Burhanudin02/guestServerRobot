@@ -1,0 +1,1 @@
+print("Publish ruangan A")

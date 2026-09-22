@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Thank You</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100vh;
+      overflow: hidden;
+      background: radial-gradient(circle at center, #111 0%, #000 100%);
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      color: white;
+      display: flex;
+      flex-direction: column;
+    }
+    
+    .header {
+      display: flex;
+      justify-content: space-between;
+      padding: 2vh;
+    }
+    
+    .menu-btn {
+      background: #1e40af;
+      border: none;
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    
+    .content {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    
+    .thank-you {
+      font-size: min(3rem, 8vw);
+      font-weight: bold;
+      color: #4f46e5;
+      text-align: center;
+      animation: float 3s ease-in-out infinite;
+    }
+    
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-20px); }
+    }
+  </style>
+  <script src="renderer.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      initializeIdleTimer(100000);
+
+      const thankYou = document.getElementById('thankYouMessage');
+      thankYou.addEventListener('click', () => {
+        console.log("Thank you message displayed");
+      });
+    });
+  </script>
+</head>
+<body>
+  <div class="header">
+    <button class="menu-btn" onclick="window.location.href='index.html'">
+      <img src="../assets/icons/menu.svg" alt="Menu" width="20">
+    </button>
+    <div class="title">Thank You</div>
+  </div>
+  
+  <div class="content">
+    <div class="thank-you" id="thankYouMessage">
+      Contributor:<br>
+      Ahmad Ataka Awwalur Rizqi, S.T., Ph.D.<br>
+      Dzuhri Radityo Utomo, S.T., M.S., Ph.D. <br>
+      Ir. Ridwan Wicaksono, S.T., M.Eng., Ph.D. <br>
+      Ahmad Yazid Naufan, S.T.<br>
+      Yanayir Rifai, S.T.<br>
+      Yusuf Kurnia Badriawan, M.Eng.
+    </div>
+  </div>
+</body>
+</html>

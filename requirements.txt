@@ -1,0 +1,18 @@
+# OpenAI & LLM
+openai==6.17.0
+requests>=2.28.0
+
+# Audio Processing
+sounddevice>=0.4.5
+scipy>=1.8.0
+PyAudio>=0.2.11
+
+# Picovoice (Wake Word Detection)
+pvporcupine>=3.0.0
+pvrecorder>=1.2.0
+
+# Configuration
+PyYAML>=6.0
+
+# Utilities
+python-dotenv>=0.21.0

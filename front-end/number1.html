@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Audio & Brightness</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100vh;
+      overflow: hidden;
+      background: radial-gradient(circle at center, #111 0%, #000 100%);
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      color: white;
+      display: flex;
+      flex-direction: column;
+    }
+    
+    .header {
+      display: flex;
+      justify-content: space-between;
+      padding: 2vh;
+      align-items: center;
+    }
+    
+    .menu-btn {
+      background: #1e40af;
+      border: none;
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    
+    .title {
+      font-size: min(1.2rem, 4vw);
+    }
+    
+    .content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 5vh;
+      padding: 0 10vw;
+    }
+    
+    .control-group {
+      width: 100%;
+      max-width: 400px;
+      background: rgba(30, 58, 138, 0.3);
+      backdrop-filter: blur(10px);
+      border-radius: 15px;
+      padding: 3vh;
+    }
+    
+    .slider-container {
+      margin-top: 2vh;
+      position: relative;
+      height: 20px;
+    }
+    
+    .slider {
+      width: 100%;
+      height: 10px;
+      background: #333;
+      border-radius: 5px;
+      position: absolute;
+      top: 5px;
+    }
+    
+    .slider::-moz-range-thumb {
+      width: 20px;
+      height: 20px;
+      background: #4f46e5;
+      border-radius: 50%;
+      border: none;
+      cursor: pointer;
+    }
+    
+    .slider::-ms-thumb {
+      width: 20px;
+      height: 20px;
+      background: #4f46e5;
+      border-radius: 50%;
+      border: none;
+      cursor: pointer;
+    }
+    
+    .slider::-webkit-slider-thumb {
+      width: 20px;
+      height: 20px;
+      background: #4f46e5;
+      border-radius: 50%;
+      border: none;
+      cursor: pointer;
+      margin-top: -5px;
+    }
+    
+    h2 {
+      margin: 0;
+      font-size: min(1.5rem, 5vw);
+    }
+  </style>
+  <script src="renderer.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      initializeIdleTimer(100000);
+
+      const volumeSlider = document.getElementById('volumeSlider');
+      const brightnessSlider = document.getElementById('brightnessSlider');
+      
+      volumeSlider.addEventListener('input', () => {
+        window.electronAPI.setVolume(parseInt(volumeSlider.value));
+      });
+
+      brightnessSlider.addEventListener('input', () => {
+        window.electronAPI.setBrightness(parseInt(brightnessSlider.value));
+      });
+
+      volumeSlider.addEventListener('input', () => {
+        console.log(`Audio volume set to: ${volumeSlider.value}%`);
+      });
+      
+      brightnessSlider.addEventListener('input', () => {
+        console.log(`Brightness set to: ${brightnessSlider.value}%`);
+      });
+    });
+  </script>
+</head>
+<body>
+  <div class="header">
+    <button class="menu-btn" onclick="window.location.href='index.html'">
+      <img src="../assets/icons/menu.svg" alt="Menu" width="20">
+    </button>
+    <div class="title">Audio & Brightness</div>
+  </div>
+  
+  <div class="content">
+    <div class="control-group">
+      <h2>Audio Volume</h2>
+      <div class="slider-container">
+        <input type="range" min="0" max="100" value="50" class="slider" id="volumeSlider">
+      </div>
+    </div>
+    
+    <div class="control-group">
+      <h2>Screen Brightness</h2>
+      <div class="slider-container">
+        <input type="range" min="0" max="100" value="70" class="slider" id="brightnessSlider">
+      </div>
+    </div>
+  </div>
+</body>
+</html>

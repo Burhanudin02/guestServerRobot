@@ -1,0 +1,46 @@
+rooms:
+  - nama_ruangan: transit_room_teacher
+    position: 1
+    script: transit_room_teacher.py
+  - nama_ruangan: teleconference_room
+    position: 2
+    script: teleconference_room.py
+  - nama_ruangan: meeting_room
+    position: 3
+    script: meeting_room.py
+  - nama_ruangan: board_of_directors_room
+    position: 4
+    script: board_of_directors_room.py
+  - nama_ruangan: alumni_room
+    position: 5
+    script: alumni_room.py
+  - nama_ruangan: robot_start
+    position: 6
+    script: robot_start.py
+  - nama_ruangan: doctoral_residency
+    position: 7
+    script: doctoral_residency.py
+  - nama_ruangan: transmission_and_distribution_lab
+    position: 8
+    script: transmission_and_distribution_lab.py
+  - nama_ruangan: high_voltage_lab
+    position: 9
+    script: high_voltage_lab.py
+  - nama_ruangan: installation_lab
+    position: 10
+    script: installation_lab.py
+  - nama_ruangan: north_bathroom
+    position: 11
+    script: north_bathroom.py
+  - nama_ruangan: south_bathroom
+    position: 12
+    script: south_bathroom.py
+  - nama_ruangan: human_source_and_finance
+    position: 13
+    script: human_source_and_finance.py
+  - nama_ruangan: honeywell
+    position: 14
+    script: honeywell.py
+  - nama_ruangan: front_office
+    position: 15
+    script: front_office.py

@@ -1,0 +1,74 @@
+transit_room_teacher:
+  x: -2.4
+  y: -17.4
+  theta: 34.67
+
+teleconference_room:
+  x: 17.8
+  y: -17.9
+  theta: -121.83
+
+meeting_room:
+  x: 1.02
+  y: -13.9
+  theta: 47.95
+
+board_of_directors_room:
+  x: 20.4
+  y: -17
+  theta: -41.21
+
+alumni_room:
+  x: -0.2
+  y: 6.86
+  theta: 89.73
+
+robot_start:
+  x: 1.75
+  y: -1.43
+  theta: -173.12
+
+doctoral_residency:
+  x: 8.92
+  y: 8.11
+  theta: 125.8
+
+transmission_and_distribution_lab:
+  x: -21.6
+  y: -16.9
+  theta: -79.06
+
+high_voltage_lab:
+  x: 3.67
+  y: -17.7
+  theta: 100.29
+
+installation_lab:
+  x: 17.8
+  y: 7.37
+  theta: 170.44
+
+north_bathroom:
+  x: 27
+  y: 6.79
+  theta: -21.69
+
+south_bathroom:
+  x: -21.3
+  y: -16
+  theta: 14.86
+
+human_source_and_finance:
+  x: -0.1
+  y: -0.82
+  theta: -110.65
+
+honeywell:
+  x: 5.35
+  y: 6.6
+  theta: 137.56
+
+front_office:
+  x: 1.23
+  y: -5.81
+  theta: -160.98
